@@ -18,7 +18,7 @@ if(n == m){
 
 burn_in <- filter(no_dups, V2==100000)
 
-normal_df <- data.frame(burn_in$V4, burn_in$V7,
-                        burn_in$V3, burn_in$V6)
+normal_df <- data.frame(burn_in$V4, burn_in$V6,
+                        burn_in$V3, burn_in$V5)
 
 write_csv(normal_df, file_out, col_names = F)
