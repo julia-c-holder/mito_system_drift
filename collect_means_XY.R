@@ -9,7 +9,7 @@ nreps <- args[2]
 csv_collector <- function(files){
   #initializing with first file
   #subsetting to the time period where recording is every 100 gens
-  index = read.csv(files[1], header=F, sep=",")
+  index = read.csv(files[1], skip=1, header=F, sep=",")
   cycles = index$V1
   avg_auto_f = index$V2
   avg_mito_f = index$V3
@@ -63,7 +63,7 @@ csv_collector <- function(files){
   var_auto_f = var_auto_female, var_auto_m = var_auto_male, var_x_f=var_x_female, var_x_m=var_x_male,
                        var_y_m=var_y_male)
   for(i in 2:length(files)){
-    index = read.csv(files[i], header=F, sep=",")
+    index = read.csv(files[i], skip=1, header=F, sep=",")
     #columns I will record
     cycles = index$V1
     avg_auto_f = index$V2
