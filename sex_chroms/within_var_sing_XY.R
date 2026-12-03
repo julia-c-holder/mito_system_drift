@@ -37,7 +37,7 @@ normalizing_fun <- function(num, data, norm){
   auto_p <- as.numeric(data$auto_p) - c(rep(a_norm_f, N/2), rep(a_norm_m, N/2))
   mito_p <- as.numeric(data$mito_p) - c(rep(m_norm_f, N/2), rep(m_norm_m, N/2))
   mito_scaled_p <- as.numeric(data$mito_scaled_p) - c(rep(m_norm_f, N/2), rep(m_norm_m, N/2))
-  x_norm <- c(2*(as.numeric(data$x_p[1:5000]) - c(rep(x_norm_f, N/2))), as.numeric(data$x_p[1:5000])- c(rep(x_norm_m, N/2)))
+  x_norm <- c(2*(as.numeric(data$x_p[1:5000]) - c(rep(x_norm_f, N/2))), as.numeric(data$x_p[5001:10000])- c(rep(x_norm_m, N/2)))
   y_norm <- c(rep(0, N/2), as.numeric(data$y_p[5001:10000]) - rep(y_norm_m, N/2))
   pheno <- auto_p + mito_scaled_p + x_norm + y_norm
 
@@ -79,7 +79,7 @@ print(id)
 num1 <- as.integer(id)
 file_name <- paste(prefix, id,"_pheno_", suffix, sep="")
 
-raw_file <- read.csv(file_name, col.names=rep_heads)
+raw_file <- read.csv(file_name, skip=1, header=F, col.names=rep_heads)
 norm_file <- read_csv(norm_name, col_names = FALSE)
 
 normed <- normalizing_fun(num1, raw_file, norm_file)
