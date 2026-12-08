@@ -155,7 +155,7 @@ initialize() {
 	defineConstant("recording_interval", 10000); //
 	defineConstant("final_gen", 200000);
 	//below must be multiples of above
-	recording_gens = c(10, seq(burn_in, final_gen, recording_interval);
+	recording_gens = c(10, seq(burn_in, final_gen, recording_interval));
 
 	defineConstant("pheno_recording_gen", recording_gens);
 	defineConstant("allele_recording_gen", recording_gens);
