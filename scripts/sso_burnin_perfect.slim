@@ -177,7 +177,7 @@ initialize() {
 
 mutation() { //this could be done seperately for the mitochondria
 	// draw mutational effects for new muts
-	effects = rnorm(1, mu, sigma);
+	effects = rnorm(1, mu, sqrt(sigma));
 	mut.setValue("e_f", effects);
 	mut.setValue("e_m", effects);
 	return T;
