@@ -12,6 +12,7 @@ args <- commandArgs(trailingOnly = TRUE)
 num_b <- args[1] #index (this is the burnin number used)
 pop_one <- args[2] #first population
 pop_two <- args[3] #second population
+folder <- args[4]
 
 
 
