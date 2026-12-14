@@ -35,9 +35,10 @@ initialize() {
 		+ replicate_id + "/pop_"+which_pop+"/");
 	createDirectory(results_path);
 	defineConstant("simulation_info", ("mito_auto_"+replicate_id+"_"+extra+"_"));
+	defineConstant("burnin_info", ("mito_auto_"+replicate_id+"_"+which_pop+"_"));
 	
-	temp_pop_file = simulation_info+"burnin.csv";
-	temp_mut_file = simulation_info+"muts.csv";
+	temp_pop_file = burnin_info+"burnin.csv";
+	temp_mut_file = burnin_info+"muts.csv";
 	
 	defineConstant("pop_file", saved_population_path+temp_pop_file);
 	defineConstant("mut_file", saved_population_path+temp_mut_file);
@@ -160,7 +161,7 @@ initialize() {
 		"var_mito_scaled_f,var_auto_m,var_mito_m,"+
 		"var_mito_scaled_m,avg_pheno_f,avg_pheno_m,"+
 		"var_pheno_f,var_pheno_m,genic_var_auto_f,"+
-		"genic_var_mito_f,genic_var_mito_s_f"+
+		"genic_var_mito_f,genic_var_mito_s_f,"+
 		"genic_var_auto_m,genic_var_mito_m,genic_var_mito_s_m,"+
 		"cov_mito_f,cov_mito_s_f,cov_auto_f,"+
 		"cov_mito_m,cov_mito_s_m,cov_auto_m,"+
@@ -542,10 +543,12 @@ fitnessEffect() {
 		var_auto_female = var(auto_vals_female);
 		var_mito_female = var(mito_vals_female);
 		var_mito_scaled_female = var(mito_scaled_vals_female);
+
 		
 		var_auto_male = var(auto_vals_male);
 		var_mito_male = var(mito_vals_male);
 		var_mito_scaled_male = var(mito_scaled_vals_male);
+
 		
 		avg_phenotype_female = mean(phenotype_vals_female);
 		avg_phenotype_male = mean(phenotype_vals_male);
@@ -566,8 +569,10 @@ fitnessEffect() {
 		cov_auto_male = (var_auto_male - genic_var_auto_male)/2;
 		
 		//covariance of mito and auto contributions, using scaled mito in case we change scaling factor
-		cov_mito_auto_female = (var_phenotype_female - var_auto_female - var_mito_scaled_female)/2;
-		cov_mito_auto_male = (var_phenotype_male - var_auto_male - var_mito_scaled_male)/2;
+		isF = p1.individuals.sex == "F";
+		isM = p1.individuals.sex == "M";
+		cov_mito_auto_female = cov(auto_vals_female[isF], mito_scaled_vals_female[isF]);
+		cov_mito_auto_male = cov(auto_vals_female[isM], mito_scaled_vals_female[isM]);
 		
 		output_chrom = "" + (sim.cycle) + "," +
 			avg_auto_female + "," + avg_mito_female + "," + avg_mito_scaled_female + "," +
