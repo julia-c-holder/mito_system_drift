@@ -35,9 +35,10 @@ initialize() {
 		+ replicate_id + "/pop_"+which_pop+"/");
 	createDirectory(results_path);
 	defineConstant("simulation_info", ("mito_auto_"+replicate_id+"_"+extra+"_"));
+	defineConstant("burnin_info", ("mito_auto_"+replicate_id+"_"+which_pop+"_"));
 	
-	temp_pop_file = simulation_info+"burnin.csv";
-	temp_mut_file = simulation_info+"muts.csv";
+	temp_pop_file = burnin_info+"burnin.csv";
+	temp_mut_file = burnin_info+"muts.csv";
 	
 	defineConstant("pop_file", saved_population_path+temp_pop_file);
 	defineConstant("mut_file", saved_population_path+temp_mut_file);
