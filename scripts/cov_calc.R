@@ -11,7 +11,7 @@ rep <- args[2] #replicate number being calculated, this will be fed in as the ar
 gen <- args[3] #generation being compared
 label_ind <- as.integer(args[4]) # label index. 1 is mito auto, 2 is mito auto X Y
 #3 is mito auto Z W, 4 is mito auto X
-head_skip <- args[4]
+head_skip <- as.integer(args[5])
 
 label_list <- list(c("sex","auto", "mito", "mito_scaled", "pheno"), 
                    c("sex","auto", "mito", "mito_scaled", "x", "y", "pheno"),
@@ -21,10 +21,11 @@ label_list <- list(c("sex","auto", "mito", "mito_scaled", "pheno"),
 file_name <- paste("results/", folder, "/mito_auto_", folder, "_", rep,
                    "_pheno_", gen, ".csv", sep="")
 
-if(head_skip=="YES"){
+print(head_skip)
+if(head_skip==1){
   pheno_file <- read.csv(file_name, skip=1, header=F, col.names = label_list[[label_ind]])
 } 
-if(head_skip=="NO"){
+if(head_skip==2){
   pheno_file <- read.csv(file_name, header=F, col.names = label_list[[label_ind]])
 }
 
