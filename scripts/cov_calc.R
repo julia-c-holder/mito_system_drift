@@ -151,5 +151,5 @@ cooperation_fn <- function(data, chroms){
 
 covs_calc <- cooperation_fn(pheno_file, label_ind)
 
-out_file <- paste("results/summaries/covs/cov_calc_",folder,"_",rep,"_",gen, sep="")
+out_file <- paste("results/summaries/covs/cov_calc_",folder,"_",rep,"_",gen, ".csv", sep="")
 write.table(covs_calc, out_file)
